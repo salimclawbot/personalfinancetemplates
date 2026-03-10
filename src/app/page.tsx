@@ -1,0 +1,6 @@
+import { Metadata } from "next"; import Link from "next/link"; import { getAllSlugs, getArticle } from "@/lib/articles";
+export const metadata: Metadata = { title:"Personal Finance Templates: Free Budget & Savings Spreadsheets (2026)",description:"Free personal finance templates for 2026: budget planners, debt trackers, and savings goal spreadsheets for Google Sheets and Excel — download and start today.",alternates:{canonical:"https://personalfinancetemplates.com"}};
+export default async function HomePage() {
+  const articles = (await Promise.all(getAllSlugs().map(s=>getArticle(s)))).filter(Boolean);
+  return (<main className="max-w-4xl mx-auto px-4 py-12"><h1 className="text-4xl font-bold text-slate-900 mb-4">Personal Finance Templates</h1><p className="text-xl text-slate-600 mb-12">Free budget planners, debt trackers, and savings goal spreadsheets for 2026.</p><div className="grid gap-6">{articles.map(a=>a&&(<Link key={a.slug} href={`/${a.slug}`} className="block p-6 border border-slate-200 rounded-xl hover:border-emerald-400 hover:shadow-md transition-all"><h2 className="text-xl font-semibold text-slate-900 mb-2">{a.title}</h2><p className="text-slate-600">{a.description}</p><span className="inline-block mt-3 text-sm font-medium text-emerald-600">Read guide →</span></Link>))}</div></main>);
+}
